@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>CONNECT Certificate Generator</title>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#ff9966,#ff5e62);
+font-family:Segoe UI;
+text-align:center;
+padding:40px;
+color:white;
+}
+
+.card{
+background:white;
+width:420px;
+margin:auto;
+padding:30px;
+border-radius:15px;
+color:black;
+}
+
+input{
+width:85%;
+padding:12px;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:12px 28px;
+border:none;
+border-radius:25px;
+background:#ff5e62;
+color:white;
+cursor:pointer;
+}
+
+.preview iframe{
+width:1200px;
+height:820px;
+border:none;
+margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>CONNECT</h2>
+
+<input id="name" placeholder="Enter your name">
+
+<br>
+
+<button onclick="preview()">Preview</button>
+
+<button onclick="download()">Download PDF</button>
+
+</div>
+
+<div class="preview">
+
+<iframe id="frame"></iframe>
+
+</div>
+
+<script>
+
+function preview(){
+
+let name=document.getElementById("name").value
+
+document.getElementById("frame").src="/preview?name="+name
+
+}
+
+function download(){
+
+let name=document.getElementById("name").value
+
+window.open("/download?name="+name)
+
+}
+async function linkedin(){
+
+let userName = document.getElementById("name").value
+
+let response = await fetch("/generate?name=" + encodeURIComponent(userName))
+let data = await response.json()
+
+let certId = data.cert_id
+let verifyURL = data.verify_url
+
+let certName = "Build Your First Website in 3 Hours"
+let org = "CONNECT"
+
+let linkedinURL =
+"https://www.linkedin.com/profile/add?" +
+"startTask=CERTIFICATION_NAME" +
+"&name=" + encodeURIComponent(certName) +
+"&organizationName=" + encodeURIComponent(org) +
+"&issueYear=2026" +
+"&issueMonth=3"
+
+window.open(linkedinURL)
+
+alert(
+"Credential ID: " + certId +
+"\n\nCredential URL:\n" + verifyURL +
+"\n\nPaste these in LinkedIn fields."
+)
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+html,body{
+margin:0;
+padding:0;
+background:#9c5527;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100%;
+font-family:Arial;
+}
+
+.page{
+width:1200px;
+height:820px;
+background:#fffaf5;
+border:25px solid #9c5527;
+padding:60px 80px;
+box-sizing:border-box;
+}
+
+.header img{
+width:100px;
+}
+
+.company{
+font-size:24px;
+color:#9c5527;
+font-weight:bold;
+}
+
+.center{
+text-align:center;
+}
+
+.title{
+font-size:56px;
+color:#9c5527;
+font-weight:bold;
+}
+
+.subtitle{
+font-size:22px;
+margin-bottom:25px;
+}
+
+.name{
+font-size:48px;
+font-weight:bold;
+color:#7c2d12;
+}
+
+.text{
+font-size:20px;
+width:75%;
+margin:auto;
+line-height:1.6;
+}
+
+.workshop{
+font-size:24px;
+font-weight:bold;
+margin:10px 0;
+}
+
+.signature-table{
+width:100%;
+margin-top:30px;
+}
+
+.signature-img{
+height:70px;
+width: 200px;
+}
+
+.signature-line{
+border-top:2px solid #5d4037;
+width:200px;
+margin:auto;
+}
+
+.footer-table{
+width:100%;
+margin-top:5px;
+}
+
+.qr{
+width:70px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="header">
+<img src="{{ logo_path }}">
+<div class="company">CONNECT</div>
+</div>
+
+<div class="center">
+
+<div class="title">Certificate of Completion</div>
+
+<div class="subtitle">
+CONNECT – Web Development Workshop
+</div>
+
+<p>This is to certify that</p>
+
+<div class="name">{{ name }}</div>
+
+<p class="text">
+has successfully completed the hands-on beginner-friendly workshop
+</p>
+
+<div class="workshop">
+“Build Your First Website in 3 Hours”
+</div>
+
+<p class="text">
+covering HTML, CSS, Bootstrap, VS Code, Live Coding,
+Mini Projects and Real Website Layout Design.
+</p>
+
+</div>
+
+
+<table class="signature-table">
+
+<tr>
+
+<td align="center">
+<img src="{{ founder_sign }}" class="signature-img">
+<div class="signature-line"></div>
+<b>Founder – CONNECT</b>
+</td>
+
+<td align="center">
+<img src="{{ cofounder_sign }}" class="signature-img">
+<div class="signature-line"></div>
+<b>Co-Founder – CONNECT</b>
+</td>
+
+</tr>
+
+</table>
+
+
+<table class="footer-table">
+
+<tr>
+
+<td>
+Certificate ID: {{ cert_id }}<br>
+Issued on: 15 March 2026
+</td>
+
+<td align="right">
+<img src="{{ qr_path }}" class="qr">
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
